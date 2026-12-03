@@ -1,6 +1,7 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { Receipt, Banknote, CheckCircle2, RefreshCw, AlertCircle, Search, CreditCard, ShieldCheck, Plus, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../utils/api';
 
 export default function BillingView() {
   const { hasRole, token } = useAuth();
@@ -33,8 +34,8 @@ export default function BillingView() {
       const statusParam = filterStatus !== 'ALL' ? `?status=${filterStatus}` : '';
 
       const [invRes, sumRes] = await Promise.all([
-        fetch(`/api/billing/invoices${statusParam}`, { headers: authHeader }),
-        fetch('/api/billing/summary', { headers: authHeader }),
+        apiFetch(`/api/billing/invoices${statusParam}`, { headers: authHeader }),
+        apiFetch('/api/billing/summary', { headers: authHeader }),
       ]);
 
       const invData = await invRes.json();
@@ -51,7 +52,7 @@ export default function BillingView() {
 
   const fetchPatients = async () => {
     try {
-      const res = await fetch('/api/patients?limit=50', {
+      const res = await apiFetch('/api/patients?limit=50', {
         headers: { Authorization: `Bearer ${token || localStorage.getItem('ehr_token')}` },
       });
       const data = await res.json();
@@ -76,7 +77,7 @@ export default function BillingView() {
 
     try {
       setCreatingInvoice(true);
-      const res = await fetch('/api/billing/invoices', {
+      const res = await apiFetch('/api/billing/invoices', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -111,7 +112,7 @@ export default function BillingView() {
 
     try {
       setSettling(true);
-      const res = await fetch(`/api/billing/invoices/${invoice._id}/settle`, {
+      const res = await apiFetch(`/api/billing/invoices/${invoice._id}/settle`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

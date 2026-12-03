@@ -3,6 +3,7 @@ import DischargeModal from '../components/DischargeModal';
 import AdmissionModal from '../components/AdmissionModal';
 import { BedDouble, CheckCircle, Clock, Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../utils/api';
 
 export default function AdmissionsView() {
   const { hasRole } = useAuth();
@@ -16,10 +17,10 @@ export default function AdmissionsView() {
   const fetchData = async () => {
     try {
       const [res1, res2] = await Promise.all([
-        fetch('/api/admissions/active', {
+        apiFetch('/api/admissions/active', {
           headers: { Authorization: `Bearer ${localStorage.getItem('ehr_token')}` },
         }),
-        fetch('/api/admissions/history', {
+        apiFetch('/api/admissions/history', {
           headers: { Authorization: `Bearer ${localStorage.getItem('ehr_token')}` },
         }),
       ]);

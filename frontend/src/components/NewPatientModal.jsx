@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { UserPlus, X } from 'lucide-react';
+import { apiFetch } from '../utils/api';
 
 export default function NewPatientModal({ isOpen, onClose, onSuccess }) {
   const [formData, setFormData] = useState({
@@ -33,7 +34,7 @@ export default function NewPatientModal({ isOpen, onClose, onSuccess }) {
     setLoading(true);
 
     try {
-      const res = await fetch('/api/patients/register', {
+      const res = await apiFetch('/api/patients/register', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

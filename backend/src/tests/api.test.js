@@ -12,9 +12,17 @@ async function testSuite() {
     server = app.listen(PORT, resolve);
   });
 
-  const baseUrl = `http://localhost:${PORT}/api`;
+  const serverUrl = `http://localhost:${PORT}`;
+  const baseUrl = `${serverUrl}/api`;
 
   try {
+    // Test the API root
+    const rootRes = await fetch(serverUrl);
+    const rootData = await rootRes.json();
+    assert.strictEqual(rootRes.status, 200);
+    assert.strictEqual(rootData.success, true);
+    console.log('✓ API Root: 200 OK');
+
     // 1. Test Health Check
     const healthRes = await fetch(`${baseUrl}/health`);
     const healthData = await healthRes.json();

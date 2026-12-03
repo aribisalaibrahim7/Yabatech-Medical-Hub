@@ -12,6 +12,7 @@ import {
   X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../utils/api';
 
 export default function LabView() {
   const { hasRole, token } = useAuth();
@@ -48,7 +49,7 @@ export default function LabView() {
       if (filterStatus !== 'ALL') params.append('status', filterStatus);
       if (filterPriority !== 'ALL') params.append('priority', filterPriority);
 
-      const res = await fetch(`/api/lab/tests?${params.toString()}`, {
+      const res = await apiFetch(`/api/lab/tests?${params.toString()}`, {
         headers: { Authorization: `Bearer ${token || localStorage.getItem('ehr_token')}` },
       });
       const data = await res.json();
@@ -66,7 +67,7 @@ export default function LabView() {
 
   const fetchPatients = async () => {
     try {
-      const res = await fetch('/api/patients?limit=50', {
+      const res = await apiFetch('/api/patients?limit=50', {
         headers: { Authorization: `Bearer ${token || localStorage.getItem('ehr_token')}` },
       });
       const data = await res.json();
@@ -91,7 +92,7 @@ export default function LabView() {
 
     try {
       setSubmitting(true);
-      const res = await fetch('/api/lab/tests', {
+      const res = await apiFetch('/api/lab/tests', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -123,7 +124,7 @@ export default function LabView() {
 
     try {
       setSubmitting(true);
-      const res = await fetch(`/api/lab/tests/${selectedTestForResult._id}/result`, {
+      const res = await apiFetch(`/api/lab/tests/${selectedTestForResult._id}/result`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

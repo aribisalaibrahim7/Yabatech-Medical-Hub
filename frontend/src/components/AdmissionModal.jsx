@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Lock, AlertTriangle, CheckCircle, X } from 'lucide-react';
+import { apiFetch } from '../utils/api';
 
 export default function AdmissionModal({ isOpen, onClose, initialBed, onSuccess }) {
   const { currentUser } = useAuth();
@@ -24,7 +25,7 @@ export default function AdmissionModal({ isOpen, onClose, initialBed, onSuccess 
     if (!isOpen) return;
 
     // Fetch outpatients available for admission
-    fetch('/api/patients?limit=100', {
+    apiFetch('/api/patients?limit=100', {
       headers: { Authorization: `Bearer ${localStorage.getItem('ehr_token')}` },
     })
       .then((res) => res.json())
@@ -39,7 +40,7 @@ export default function AdmissionModal({ isOpen, onClose, initialBed, onSuccess 
       });
 
     // Fetch available beds
-    fetch('/api/beds/grid', {
+    apiFetch('/api/beds/grid', {
       headers: { Authorization: `Bearer ${localStorage.getItem('ehr_token')}` },
     })
       .then((res) => res.json())
@@ -59,7 +60,7 @@ export default function AdmissionModal({ isOpen, onClose, initialBed, onSuccess 
     setLoading(true);
 
     try {
-      const res = await fetch('/api/admissions/admit', {
+      const res = await apiFetch('/api/admissions/admit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

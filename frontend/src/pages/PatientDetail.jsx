@@ -6,6 +6,7 @@ import AdmissionModal from '../components/AdmissionModal';
 import DischargeModal from '../components/DischargeModal';
 import { ArrowLeft, User, Phone, MapPin, HeartPulse, ShieldAlert, Plus, BedDouble } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../utils/api';
 
 export default function PatientDetail({ patient, onBack }) {
   const { hasRole } = useAuth();
@@ -18,7 +19,7 @@ export default function PatientDetail({ patient, onBack }) {
 
   const fetchPatientDetails = async () => {
     try {
-      const res = await fetch(`/api/patients/${patient._id}`, {
+      const res = await apiFetch(`/api/patients/${patient._id}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('ehr_token')}` },
       });
       const data = await res.json();
@@ -33,7 +34,7 @@ export default function PatientDetail({ patient, onBack }) {
 
   const fetchRecords = async () => {
     try {
-      const res = await fetch(`/api/patients/${patient._id}/medical-records`, {
+      const res = await apiFetch(`/api/patients/${patient._id}/medical-records`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('ehr_token')}` },
       });
       const data = await res.json();

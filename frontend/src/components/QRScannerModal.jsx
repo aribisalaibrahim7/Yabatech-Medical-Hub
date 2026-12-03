@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { QrCode, ShieldAlert, ShieldCheck, HeartPulse, Check, X, Camera, CameraOff, AlertCircle, RefreshCw } from 'lucide-react';
 import { Html5Qrcode } from 'html5-qrcode';
 import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../utils/api';
 
 export default function QRScannerModal({ isOpen, onClose }) {
   const { token } = useAuth();
@@ -107,7 +108,7 @@ export default function QRScannerModal({ isOpen, onClose }) {
         headers['Authorization'] = `Bearer ${authToken}`;
       }
 
-      const res = await fetch('/api/qr/scan', {
+      const res = await apiFetch('/api/qr/scan', {
         method: 'POST',
         headers,
         body: JSON.stringify({ qrCodeData: code }),

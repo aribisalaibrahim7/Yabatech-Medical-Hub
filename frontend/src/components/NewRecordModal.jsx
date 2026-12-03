@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Stethoscope, X } from 'lucide-react';
+import { apiFetch } from '../utils/api';
 
 export default function NewRecordModal({ isOpen, onClose, patientId, onSuccess }) {
   const [reasonForVisit, setReasonForVisit] = useState('');
@@ -37,7 +38,7 @@ export default function NewRecordModal({ isOpen, onClose, patientId, onSuccess }
       if (resp) vitalSigns.respiratoryRate = Number(resp);
       if (spo2) vitalSigns.oxygenSaturation = Number(spo2);
 
-      const res = await fetch('/api/medical-records', {
+      const res = await apiFetch('/api/medical-records', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

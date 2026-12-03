@@ -1,6 +1,7 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { Pill, CheckCircle2, Search, RefreshCw, AlertCircle, Plus, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../utils/api';
 
 export default function PharmacyView() {
   const { hasRole, token } = useAuth();
@@ -29,7 +30,7 @@ export default function PharmacyView() {
       setLoading(true);
       setError('');
       const query = filterStatus !== 'ALL' ? `?status=${filterStatus}` : '';
-      const res = await fetch(`/api/pharmacy/prescriptions${query}`, {
+      const res = await apiFetch(`/api/pharmacy/prescriptions${query}`, {
         headers: { Authorization: `Bearer ${token || localStorage.getItem('ehr_token')}` },
       });
       const data = await res.json();
@@ -47,7 +48,7 @@ export default function PharmacyView() {
 
   const fetchPatients = async () => {
     try {
-      const res = await fetch('/api/patients?limit=50', {
+      const res = await apiFetch('/api/patients?limit=50', {
         headers: { Authorization: `Bearer ${token || localStorage.getItem('ehr_token')}` },
       });
       const data = await res.json();
@@ -72,7 +73,7 @@ export default function PharmacyView() {
 
     try {
       setSubmitting(true);
-      const res = await fetch('/api/pharmacy/prescriptions', {
+      const res = await apiFetch('/api/pharmacy/prescriptions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -111,7 +112,7 @@ export default function PharmacyView() {
     try {
       setUpdatingId(prescriptionId);
       const nextStatus = currentStatus === 'PENDING' ? 'DISPENSED' : 'PENDING';
-      const res = await fetch(`/api/pharmacy/prescriptions/${prescriptionId}/status`, {
+      const res = await apiFetch(`/api/pharmacy/prescriptions/${prescriptionId}/status`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

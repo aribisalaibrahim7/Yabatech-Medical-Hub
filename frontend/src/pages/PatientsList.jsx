@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Search, User, QrCode, FileText, Plus, ShieldCheck } from 'lucide-react';
 import DigitalIdCard from '../components/DigitalIdCard';
+import { apiFetch } from '../utils/api';
 
 export default function PatientsList({ onSelectPatient, onOpenNewPatient }) {
   const [patients, setPatients] = useState([]);
@@ -12,7 +13,7 @@ export default function PatientsList({ onSelectPatient, onOpenNewPatient }) {
     try {
       setLoading(true);
       const url = searchTerm ? `/api/patients?query=${encodeURIComponent(searchTerm)}` : '/api/patients';
-      const res = await fetch(url, {
+      const res = await apiFetch(url, {
         headers: { Authorization: `Bearer ${localStorage.getItem('ehr_token')}` },
       });
       const data = await res.json();

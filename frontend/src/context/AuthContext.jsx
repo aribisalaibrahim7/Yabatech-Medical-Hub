@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import { apiFetch } from '../utils/api';
 
 const AuthContext = createContext();
 
@@ -65,7 +66,7 @@ export function AuthProvider({ children }) {
       return;
     }
 
-    fetch('/api/auth/me', {
+    apiFetch('/api/auth/me', {
       headers: { Authorization: `Bearer ${storedToken}` },
     })
       .then((res) => {
@@ -94,7 +95,7 @@ export function AuthProvider({ children }) {
 
   const login = async (username, password) => {
     setAuthError(null);
-    const res = await fetch('/api/auth/login', {
+    const res = await apiFetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password }),
@@ -116,7 +117,7 @@ export function AuthProvider({ children }) {
 
   const quickPersonaLogin = async (roleId) => {
     setAuthError(null);
-    const res = await fetch('/api/auth/quick-switch', {
+    const res = await apiFetch('/api/auth/quick-switch', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ role: roleId }),

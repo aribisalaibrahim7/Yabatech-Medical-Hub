@@ -67,6 +67,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). The Vite development server proxies `/api` requests to the backend on port `5000`.
 
+In production, the frontend sends API requests to `https://yabatech-medical-hub.vercel.app` by default. To use a different backend, set `VITE_API_BASE_URL` in the frontend's Vercel project settings to the backend origin (without a trailing slash or `/api`), then redeploy.
+
 ## Database seeding
 
 When the backend starts and finds no user accounts, it runs the initial seed, which creates sample users and clinical records. **Running `npm run seed` manually clears existing application records before repopulating the database.** Use it only with a disposable development database; never run it against data you need to keep.

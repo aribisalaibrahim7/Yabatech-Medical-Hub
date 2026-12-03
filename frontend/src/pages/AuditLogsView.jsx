@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ShieldAlert, RefreshCw, Filter } from 'lucide-react';
+import { apiFetch } from '../utils/api';
 
 export default function AuditLogsView() {
   const [logs, setLogs] = useState([]);
@@ -10,7 +11,7 @@ export default function AuditLogsView() {
     try {
       setLoading(true);
       const url = filterAction ? `/api/audit-logs?action=${filterAction}` : '/api/audit-logs';
-      const res = await fetch(url, {
+      const res = await apiFetch(url, {
         headers: { Authorization: `Bearer ${localStorage.getItem('ehr_token')}` },
       });
       const data = await res.json();

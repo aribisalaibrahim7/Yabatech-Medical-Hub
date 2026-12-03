@@ -44,13 +44,16 @@ app.use('/api/billing', billingRoutes);
 app.use('/api/lab', labRoutes);
 app.use('/api/offices', officeRoutes);
 
-app.get('/api/health', (req, res) => {
+const sendHealthResponse = (req, res) => {
   res.status(200).json({
     success: true,
     data: { status: 'HEALTHY', timestamp: new Date() },
     message: 'Yabatech Medical Center EHR-HMS API is operational',
   });
-});
+};
+
+app.get('/', sendHealthResponse);
+app.get('/api/health', sendHealthResponse);
 
 app.use((req, res) => {
   res.status(404).json({

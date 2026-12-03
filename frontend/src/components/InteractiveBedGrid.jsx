@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BedDouble, CheckCircle2, User, AlertCircle, RefreshCw, Settings2, ShieldCheck, Wrench, Bookmark } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../utils/api';
 
 export default function InteractiveBedGrid({ onSelectAvailableBed, onSelectOccupiedBed, refreshKey }) {
   const { hasRole, token } = useAuth();
@@ -16,7 +17,7 @@ export default function InteractiveBedGrid({ onSelectAvailableBed, onSelectOccup
   const fetchBeds = async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/beds/grid', {
+      const res = await apiFetch('/api/beds/grid', {
         headers: { Authorization: `Bearer ${token || localStorage.getItem('ehr_token')}` },
       });
       const data = await res.json();
@@ -49,7 +50,7 @@ export default function InteractiveBedGrid({ onSelectAvailableBed, onSelectOccup
     try {
       setUpdating(true);
       setStatusMessage('');
-      const res = await fetch(`/api/beds/${editingBed._id}/status`, {
+      const res = await apiFetch(`/api/beds/${editingBed._id}/status`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

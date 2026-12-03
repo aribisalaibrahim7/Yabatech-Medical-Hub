@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CheckCircle2, AlertCircle, X, Pill } from 'lucide-react';
+import { apiFetch } from '../utils/api';
 
 export default function DischargeModal({ isOpen, onClose, admission, onSuccess }) {
   const [finalDiagnosis, setFinalDiagnosis] = useState('');
@@ -25,7 +26,7 @@ export default function DischargeModal({ isOpen, onClose, admission, onSuccess }
     setLoading(true);
 
     try {
-      const res = await fetch('/api/admissions/discharge', {
+      const res = await apiFetch('/api/admissions/discharge', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

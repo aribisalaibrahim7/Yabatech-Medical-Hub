@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../utils/api';
 import {
   Users,
   BedDouble,
@@ -58,13 +59,13 @@ export default function Dashboard({ onNavigateTab, onOpenQrScanner, onOpenNewPat
     const headers = { Authorization: `Bearer ${authToken}` };
 
     Promise.all([
-      fetch('/api/dashboard/stats', { headers })
+      apiFetch('/api/dashboard/stats', { headers })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (data && data.success && data.data) setStats(data.data);
         })
         .catch(console.error),
-      fetch('/api/dashboard/charts', { headers })
+      apiFetch('/api/dashboard/charts', { headers })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (data && data.success && data.data) setCharts(data.data);

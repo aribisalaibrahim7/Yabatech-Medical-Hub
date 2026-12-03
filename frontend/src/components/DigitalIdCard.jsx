@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import QRCode from 'react-qr-code';
 import { Printer, RefreshCw, ShieldCheck, HeartPulse, AlertTriangle, Calendar, User, Phone } from 'lucide-react';
+import { apiFetch } from '../utils/api';
 
 export default function DigitalIdCard({ patient, onCardReplaced }) {
   const [replacing, setReplacing] = useState(false);
@@ -19,7 +20,7 @@ export default function DigitalIdCard({ patient, onCardReplaced }) {
     try {
       setLoading(true);
       setError('');
-      const res = await fetch(`/api/patients/${patient._id}/replace-card`, {
+      const res = await apiFetch(`/api/patients/${patient._id}/replace-card`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
